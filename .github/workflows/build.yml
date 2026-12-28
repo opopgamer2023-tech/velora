@@ -37,6 +37,17 @@ jobs:
           unzip -l build/libs/VELORA-*.jar | grep -q 'plugin.yml'
           unzip -l build/libs/VELORA-*.jar | grep -q 'config.yml'
 
+      - name: Check the JAR is a valid plugin
+        run: |
+          JAR=$(ls build/libs/VELORA-*.jar)
+          unzip -p "$JAR" plugin.yml
+          MAIN=$(unzip -p "$JAR" plugin.yml | sed -n 's/^main: *//p')
+          javap -v -classpath "$JAR" "$MAIN" > main-class.txt
+          grep -E 'major version|super_class' main-class.txt
+          # 69 means built for Java 25. JavaPlugin is what Paper expects the main class to be.
+          grep -q 'major version: 69' main-class.txt
+          grep -q 'super_class:.*org/bukkit/plugin/java/JavaPlugin' main-class.txt
+
       - name: Offer the JAR for download
         uses: actions/upload-artifact@v7
         with:

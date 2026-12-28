@@ -1,0 +1,7 @@
+# VELORA settings.
+# After editing, run "/music reload" (or restart the server).
+# Music source settings will be added when music features exist.
+
+messages:
+  # Text shown in front of every VELORA chat message.
+  prefix: "[VELORA] "

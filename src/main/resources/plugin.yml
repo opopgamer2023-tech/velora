@@ -1,0 +1,14 @@
+name: VELORA
+version: '${version}'
+main: io.github.velora.VeloraPlugin
+api-version: '26.3'
+description: Let your world have a soundtrack.
+
+# The /music command itself is registered in VeloraPlugin.java.
+permissions:
+  velora.use:
+    description: Allows a player to use /music
+    default: true
+  velora.admin:
+    description: Allows reloading the VELORA config
+    default: op

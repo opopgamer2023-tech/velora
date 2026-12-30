@@ -7,8 +7,24 @@ description: Let your world have a soundtrack.
 # The /music command itself is registered in VeloraPlugin.java.
 permissions:
   velora.use:
-    description: Allows a player to use /music
+    description: Allows a player to use /music and its menu
     default: true
-  velora.admin:
+  velora.search:
+    description: Allows searching the music library
+    default: true
+  velora.shared.control:
+    description: May change the shared song when config.yml limits this to staff
+    default: op
+  velora.manage:
+    description: Allows managing music (/music add)
+    default: op
+  velora.reload:
     description: Allows reloading the VELORA config
     default: op
+  velora.admin:
+    description: All VELORA staff permissions
+    default: op
+    children:
+      velora.shared.control: true
+      velora.manage: true
+      velora.reload: true

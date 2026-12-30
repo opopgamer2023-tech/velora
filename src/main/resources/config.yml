@@ -1,7 +1,53 @@
 # VELORA settings.
 # After editing, run "/music reload" (or restart the server).
-# Music source settings will be added when music features exist.
 
 messages:
   # Text shown in front of every VELORA chat message.
   prefix: "[VELORA] "
+
+gui:
+  # Title shown at the top of the music menu.
+  title: "VELORA"
+  # true = empty menu slots are filled with grey glass panes.
+  fill-empty-slots: true
+  # true = play a short click sound when a menu button is pressed.
+  click-sounds: true
+
+playback:
+  # The mode a player starts in: personal or shared.
+  default-mode: personal
+
+permissions:
+  # Who may change the song in shared mode.
+  # false = every player in shared mode.
+  # true  = only players with velora.shared.control (operators by default).
+  shared-control-requires-permission: false
+
+links:
+  # Websites that "/music add" recognises. Links must start with https://
+  # Nothing is opened or downloaded yet.
+  allowed-hosts:
+    - archive.org
+
+library:
+  # Songs shown in the menu and in search.
+  # These are TEST entries with NO audio, so you can try the menu.
+  # id: a short unique name (a-z, 0-9, _ or -) and title are required.
+  # artist and licence are optional.
+  tracks:
+    - id: test_sunrise
+      title: "Test Song - Sunrise"
+      artist: "VELORA test entry"
+      licence: "No audio included"
+    - id: test_moonlight
+      title: "Test Song - Moonlight"
+      artist: "VELORA test entry"
+      licence: "No audio included"
+    - id: test_ocean
+      title: "Test Song - Ocean Waves"
+      artist: "VELORA test entry"
+      licence: "No audio included"
+    - id: test_forest
+      title: "Test Song - Forest Walk"
+      artist: "VELORA test entry"
+      licence: "No audio included"

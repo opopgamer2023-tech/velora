@@ -26,16 +26,42 @@ jobs:
         with:
           gradle-version: '9.9.4'
 
-      - name: Build the plugin
+      - name: Build the plugin and run the tests
         run: gradle build --no-daemon --stacktrace
 
-      - name: Check the JAR is not empty
+      # A skipped test was not really run, so it counts as a failure here.
+      - name: Count the test results
         run: |
-          unzip -l build/libs/VELORA-*.jar
-          unzip -l build/libs/VELORA-*.jar | grep -q 'io/github/velora/VeloraPlugin.class'
-          unzip -l build/libs/VELORA-*.jar | grep -q 'io/github/velora/MusicCommand.class'
-          unzip -l build/libs/VELORA-*.jar | grep -q 'plugin.yml'
-          unzip -l build/libs/VELORA-*.jar | grep -q 'config.yml'
+          python3 - <<'PY'
+          import glob, sys, xml.etree.ElementTree as ET
+          totals = dict(tests=0, failures=0, errors=0, skipped=0)
+          for path in glob.glob('build/test-results/test/*.xml'):
+              suite = ET.parse(path).getroot()
+              for key in totals:
+                  totals[key] += int(suite.get(key))
+          print('TEST TOTALS:', totals)
+          sys.exit(0 if totals['tests'] and not (totals['failures'] or totals['errors'] or totals['skipped']) else 1)
+          PY
+
+      - name: Check the JAR has the required files
+        run: |
+          JAR=$(ls build/libs/VELORA-*.jar)
+          unzip -tq "$JAR"
+          unzip -Z1 "$JAR" | tee jar-files.txt
+          for FILE in plugin.yml config.yml \
+              io/github/velora/VeloraPlugin.class \
+              io/github/velora/MusicCommand.class \
+              io/github/velora/MusicService.class \
+              io/github/velora/Settings.class \
+              io/github/velora/gui/MusicMenu.class \
+              io/github/velora/gui/MenuListener.class \
+              io/github/velora/library/MusicLibrary.class \
+              io/github/velora/playback/PlaybackManager.class \
+              io/github/velora/playback/SessionListener.class; do
+            grep -qx "$FILE" jar-files.txt || { echo "Missing from JAR: $FILE"; exit 1; }
+          done
+          # Test tools must never end up inside the plugin.
+          ! grep -qiE 'mockbukkit|junit|Test\.class' jar-files.txt
 
       - name: Check the JAR is a valid plugin
         run: |
